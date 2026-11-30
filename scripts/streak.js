@@ -1,12 +1,12 @@
-// Generate assets/streak.svg via GitHub GraphQL API (Node >= 18, no deps).
-// Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/streak.svg)
+// Generate assets/streak-{dark,light}.svg via GitHub GraphQL API (Node >= 18, no deps).
+// Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUT_DIR (default assets)
 // Shows rhythm only (current streak, longest streak, active days). Totals live in contributions.svg.
 const fs = require("fs");
-const { C, text, card, n } = require("./theme");
+const { text, card, n, writeBoth } = require("./theme");
 
 const USER = process.env.GH_USERNAME || "anhiiro";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN;
-const OUTPUT = process.env.OUTPUT || "assets/streak.svg";
+const OUT_DIR = process.env.OUT_DIR || "assets";
 
 async function gql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
@@ -57,26 +57,26 @@ function stats(days, today = new Date().toISOString().slice(0, 10)) {
   return { activeDays: active.length, first, today, current: alive ? cur : { len: 0 }, longest };
 }
 
-function svg(s) {
+function svg(t, s) {
   const W = 420, H = 200;
   const cols = [70, 210, 350];
   const sameYear = (a, b) => a.slice(0, 4) === b.slice(0, 4);
   const range = (a, b) => (a === b ? mdy(a) : sameYear(a, b) ? `${md(a)} – ${mdy(b)}` : `${mdy(a)} – ${mdy(b)}`);
 
   const block = (x, value, label, sub, color) => `
-  ${text(x, 108, value, { size: 34, weight: 700, fill: color, anchor: "middle" })}
-  ${text(x, 136, label, { size: 11, weight: 600, fill: C.muted, anchor: "middle", extra: `letter-spacing="1.2"` })}
-  ${text(x, 160, sub, { size: 11.5, fill: C.faint, anchor: "middle" })}`;
+  ${text(x, 104, value, { size: 30, weight: 600, fill: color, anchor: "middle" })}
+  ${text(x, 130, label, { size: 13, fill: t.text, anchor: "middle" })}
+  ${text(x, 150, sub, { size: 12, fill: t.muted, anchor: "middle" })}`;
 
   const body = `
-  <line x1="140" y1="74" x2="140" y2="168" stroke="${C.border}"/>
-  <line x1="280" y1="74" x2="280" y2="168" stroke="${C.border}"/>
-  ${block(cols[0], s.current.len, "CURRENT STREAK", s.current.len ? (s.current.start === s.current.end ? "started today" : `since ${md(s.current.start)}`) : "lamp's off, for now", C.amber)}
-  ${block(cols[1], s.longest.len, "LONGEST STREAK", s.longest.len ? range(s.longest.start, s.longest.end) : "–", C.text)}
-  ${block(cols[2], n(s.activeDays), "ACTIVE DAYS", `since ${fmt(s.first, { month: "short", year: "numeric" })}`, C.teal)}
-  ${text(W / 2, 188, "public + private, counted by day", { size: 10.5, fill: C.faint, anchor: "middle", mono: true })}`;
+  <line x1="140.5" y1="70" x2="140.5" y2="160" stroke="${t.border}"/>
+  <line x1="280.5" y1="70" x2="280.5" y2="160" stroke="${t.border}"/>
+  ${block(cols[0], s.current.len, "Current streak", s.current.len ? (s.current.start === s.current.end ? "started today" : `since ${md(s.current.start)}`) : "taking a breather", t.green)}
+  ${block(cols[1], s.longest.len, "Longest streak", s.longest.len ? range(s.longest.start, s.longest.end) : "–", t.text)}
+  ${block(cols[2], n(s.activeDays), "Active days", `since ${fmt(s.first, { month: "short", year: "numeric" })}`, t.text)}
+  ${text(W / 2, 182, "public + private, counted by day", { size: 11, fill: t.faint, anchor: "middle" })}`;
 
-  return card({ width: W, height: H, name: "streak", note: `updated ${md(s.today)}`, label: `Coding streak of ${USER}`, body });
+  return card(t, { width: W, height: H, title: "Streak", note: `updated ${md(s.today)}`, label: `Coding streak of ${USER}`, body });
 }
 
 module.exports = { stats, svg };
@@ -85,7 +85,7 @@ if (require.main === module) {
   if (!TOKEN) { console.error("Missing GITHUB_TOKEN / GH_PAT"); process.exit(1); }
   fetchDays().then((d) => {
     const s = stats(d);
-    fs.writeFileSync(OUTPUT, svg(s));
-    console.log(`OK -> ${OUTPUT}`, { current: s.current.len, longest: s.longest.len, activeDays: s.activeDays });
+    writeBoth(fs, OUT_DIR, "streak", (t) => svg(t, s));
+    console.log({ current: s.current.len, longest: s.longest.len, activeDays: s.activeDays });
   }).catch((e) => { console.error(e); process.exit(1); });
 }
