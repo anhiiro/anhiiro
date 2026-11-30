@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" role="img" aria-label="anhiiro: Hoang Anh, developer from Hanoi, learning by building small open-source things">
+  <style>
+    .mono { font-family: 'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace; font-size: 17px; }
+    .p { fill: #50fa7b; } .path { fill: #bd93f9; } .cmd { fill: #f8f8f2; }
+    .out { fill: #8be9fd; } .dim { fill: #6272a4; } .pink { fill: #ff79c6; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    /* Default state is fully visible; the animation only plays where supported. */
+    .t { animation-fill-mode: both; animation-timing-function: linear; }
+    .t1 { animation-name: type1; animation-duration: 1.2s; animation-delay: 0.4s; animation-timing-function: steps(7); }
+    .t2 { animation-name: reveal; animation-duration: 0.3s; animation-delay: 1.9s; }
+    .t3 { animation-name: type3; animation-duration: 1.2s; animation-delay: 2.6s; animation-timing-function: steps(11); }
+    .t4 { animation-name: reveal; animation-duration: 0.3s; animation-delay: 4.1s; }
+    @keyframes type1 { 0% { width: 90px; } 99% { width: 175px; } 100% { width: 840px; } }
+    @keyframes type3 { 0% { width: 90px; } 99% { width: 210px; } 100% { width: 840px; } }
+    @keyframes reveal { from { width: 0; } to { width: 840px; } }
+    .last { animation: show 0.01s 4.6s both; }
+    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+  <defs>
+    <clipPath id="c1"><rect class="t t1" x="0" y="60" height="30" width="840"/></clipPath>
+    <clipPath id="c2"><rect class="t t2" x="0" y="92" height="30" width="840"/></clipPath>
+    <clipPath id="c3"><rect class="t t3" x="0" y="124" height="30" width="840"/></clipPath>
+    <clipPath id="c4"><rect class="t t4" x="0" y="156" height="30" width="840"/></clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="228" rx="10" fill="#282a36" stroke="#44475a" stroke-width="2"/>
+  <path d="M1 11a10 10 0 0 1 10-10h818a10 10 0 0 1 10 10v25H1z" fill="#21222c"/>
+  <circle cx="24" cy="19" r="6" fill="#ff5555"/>
+  <circle cx="44" cy="19" r="6" fill="#f1fa8c"/>
+  <circle cx="64" cy="19" r="6" fill="#50fa7b"/>
+  <text x="420" y="24" text-anchor="middle" class="mono dim" style="font-size:13px">anhiiro@hanoi: ~</text>
+
+  <g class="mono" clip-path="url(#c1)">
+    <text x="28" y="81"><tspan class="p">➜</tspan> <tspan class="path">~</tspan> <tspan class="cmd">whoami</tspan></text>
+  </g>
+  <g class="mono" clip-path="url(#c2)">
+    <text x="28" y="113" class="out">Hoang Anh <tspan class="dim">·</tspan> developer <tspan class="dim">·</tspan> Hanoi, Vietnam</text>
+  </g>
+  <g class="mono" clip-path="url(#c3)">
+    <text x="28" y="145"><tspan class="p">➜</tspan> <tspan class="path">~</tspan> <tspan class="cmd">cat now.txt</tspan></text>
+  </g>
+  <g class="mono" clip-path="url(#c4)">
+    <text x="28" y="177" class="out">still learning <tspan class="pink">by building small things in the open</tspan></text>
+  </g>
+
+  <g class="last">
+    <text x="28" y="209" class="mono"><tspan class="p">➜</tspan> <tspan class="path">~</tspan> </text>
+    <rect class="cursor" x="74" y="194" width="10" height="19" fill="#f8f8f2"/>
+  </g>
+</svg>
