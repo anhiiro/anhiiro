@@ -10,7 +10,9 @@ At work I go by **Ralph**, so either name works. I write code for a living, and 
 
 ### 📓 This GitHub
 
-My learning diary since 2020. Uni assignments, tutorials I followed until they broke, tools I built just to see how something works. A lot of it is private: some is work, some is code my past self should not be judged on. The milestones stay public, so I don't forget where I started.
+It started with Pascal in 2015, back in high school. Algorithm problems, one after another, and every time one finally passed, I was pretty sure NASA was next. Uni came in 2018. By 2020 I started thinking about life after it: building things that might one day help me land a job, and keeping my code somewhere smarter than a Google Drive folder called `code_final_v2`.
+
+So this has been my learning diary ever since: uni assignments, tutorials I followed until they broke, tools I built just to see how something works. A lot of it is private: some is work, some is code my past self should not be judged on. The milestones stay public, so I don't forget where I started.
 
 ### 🤖 Then 2026 happened
 
