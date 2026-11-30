@@ -1,8 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="128" viewBox="0 0 840 128" role="img" aria-label="Contributions of anhiiro per year, public and private">
-  <rect x="0.5" y="0.5" width="839" height="127" rx="4.5" fill="#282a36" stroke="#e4e2e2"/>
-  <text x="25" y="40" font-family="'Segoe UI',Ubuntu,sans-serif" font-size="18" font-weight="600" fill="#ff6e96">Contributions by year</text>
-  <circle cx="548" cy="35" r="5" fill="#8be9fd"/><text x="560" y="40" font-family="'Segoe UI',Ubuntu,sans-serif" font-size="13" fill="#f8f8f2">public</text>
-  <circle cx="630" cy="35" r="5" fill="#bd93f9"/><text x="642" y="40" font-family="'Segoe UI',Ubuntu,sans-serif" font-size="13" fill="#f8f8f2">private (work &amp; personal)</text>
-  <text x="25" y="91" font-family="'Segoe UI',Ubuntu,sans-serif" font-size="13" fill="#6272a4">Waiting for the first run of the stats workflow…</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="332" viewBox="0 0 840 332" role="img" aria-label="Contributions of anhiiro per year, public and private">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#181b25"/>
+      <stop offset="1" stop-color="#11131a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="331" rx="12" fill="url(#bg)" stroke="#282d3b"/>
+  <text x="24" y="33" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan fill="#5d6475">~/stats/</tspan>contributions</text>
   
+  <line x1="24" y1="48" x2="816" y2="48" stroke="#282d3b"/>
+  <circle cx="652" cy="29" r="4" fill="#7fd1c7"/><text x="662" y="33" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="11.5" font-weight="400" fill="#9198a8" text-anchor="start">public</text>
+  <circle cx="722" cy="29" r="4" fill="#f2b562"/><text x="732" y="33" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="11.5" font-weight="400" fill="#9198a8" text-anchor="start">private</text>
+  <text x="24" y="92" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2020</text>
+  <rect x="84" y="80" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r0)">
+    <clipPath id="r0"><rect x="84" y="80" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="80" width="6.6" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="92" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">26</tspan></text>
+  <text x="24" y="122" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2021</text>
+  <rect x="84" y="110" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r1)">
+    <clipPath id="r1"><rect x="84" y="110" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="110" width="79.9" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="122" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">313</tspan></text>
+  <text x="24" y="152" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2022</text>
+  <rect x="84" y="140" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r2)">
+    <clipPath id="r2"><rect x="84" y="140" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="140" width="0.5" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="152" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">2</tspan></text>
+  <text x="24" y="182" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2023</text>
+  <rect x="84" y="170" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r3)">
+    <clipPath id="r3"><rect x="84" y="170" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="170" width="32.2" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="182" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">126</tspan></text>
+  <text x="24" y="212" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2024</text>
+  <rect x="84" y="200" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r4)">
+    <clipPath id="r4"><rect x="84" y="200" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="200" width="109.1" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="212" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">427</tspan></text>
+  <text x="24" y="242" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#9198a8" text-anchor="start">2025</text>
+  <rect x="84" y="230" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r5)">
+    <clipPath id="r5"><rect x="84" y="230" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="230" width="306.8" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="242" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">1,201</tspan></text>
+  <text x="24" y="272" font-family="'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace" font-size="13" font-weight="600" fill="#e9e4d8" text-anchor="start">2026</text>
+  <rect x="84" y="260" width="460" height="14" rx="4" fill="#222633"/>
+  <g clip-path="url(#r6)">
+    <clipPath id="r6"><rect x="84" y="260" width="460" height="14" rx="4"/></clipPath>
+    
+    <rect x="84.0" y="260" width="460.0" height="14" fill="#9198a8"/>
+  </g>
+  <text x="564" y="272" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="12.5" font-weight="400" fill="#e9e4d8" text-anchor="start"><tspan font-weight="700">1,801</tspan></text>
+  <text x="24" y="312" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,'Helvetica Neue',sans-serif" font-size="11.5" font-weight="400" fill="#5d6475" text-anchor="start">all-time: <tspan fill="#e9e4d8" font-weight="700">3,896</tspan> contributions<tspan fill="#5d6475">&#160; · &#160;</tspan>public / private split shows up after the next nightly run</text>
 </svg>

@@ -1,4 +1,4 @@
-// Generate contributions.svg: contributions per year, split into public and private.
+// Generate assets/contributions.svg: contributions per year, split into public and private.
 // Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/contributions.svg)
 //
 // How the split works:
@@ -9,6 +9,7 @@
 //             no repo names). So it works with either a PAT or the Actions GITHUB_TOKEN.
 // - public  = total - private
 const fs = require("fs");
+const { C, text, card, n } = require("./theme");
 
 const USER = process.env.GH_USERNAME || "anhiiro";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN;
@@ -57,35 +58,46 @@ async function fetchYears() {
 }
 
 function svg(years) {
-  const c = { bg: "#282a36", border: "#e4e2e2", title: "#ff6e96", text: "#f8f8f2", dim: "#6272a4", pub: "#8be9fd", priv: "#bd93f9", track: "#343746" };
-  const font = `font-family="'Segoe UI',Ubuntu,sans-serif"`;
-  const n = (v) => v.toLocaleString("en-US");
-  const rows = years.filter((y, i) => y.total > 0 || years.slice(0, i).some((p) => p.total > 0)); // drop empty leading years
+  const W = 840;
+  // drop empty leading years; `private: null` means the split is not known yet (preview / first run)
+  const rows = years.filter((y, i) => y.total > 0 || years.slice(0, i).some((p) => p.total > 0));
+  const known = rows.every((y) => y.private !== null && y.private !== undefined);
   const max = Math.max(1, ...rows.map((y) => y.total));
-  const sum = rows.reduce((s, y) => ({ public: s.public + y.public, private: s.private + y.private }), { public: 0, private: 0 });
+  const sum = rows.reduce((s, y) => ({ total: s.total + y.total, public: s.public + (y.public || 0), private: s.private + (y.private || 0) }), { total: 0, public: 0, private: 0 });
 
-  const top = 78, rowH = 30, barX = 80, barW = 470;
-  const H = top + rows.length * rowH + 40;
+  const top = 80, rowH = 30, barX = 84, barW = 460;
+  const H = rows.length ? top + rows.length * rowH + 42 : 130;
+  const sep = `<tspan fill="${C.faint}">&#160; · &#160;</tspan>`;
+
   const body = rows.map((y, i) => {
     const ry = top + i * rowH;
-    const pw = (y.public / max) * barW, vw = (y.private / max) * barW;
-    return `<text x="25" y="${ry + 13}" ${font} font-size="14" font-weight="600" fill="${c.text}">${y.year}</text>
-  <rect x="${barX}" y="${ry}" width="${barW}" height="16" rx="3" fill="${c.track}"/>
-  ${pw > 0 ? `<rect x="${barX}" y="${ry}" width="${pw.toFixed(1)}" height="16" fill="${c.pub}"/>` : ""}
-  ${vw > 0 ? `<rect x="${(barX + pw).toFixed(1)}" y="${ry}" width="${vw.toFixed(1)}" height="16" fill="${c.priv}"/>` : ""}
-  <text x="${barX + barW + 18}" y="${ry + 13}" ${font} font-size="13" fill="${c.text}"><tspan font-weight="700">${n(y.total)}</tspan><tspan fill="${c.dim}">&#160; · &#160;</tspan><tspan fill="${c.pub}">${n(y.public)} public</tspan><tspan fill="${c.dim}">&#160; · &#160;</tspan><tspan fill="${c.priv}">${n(y.private)} private</tspan></text>`;
+    const last = i === rows.length - 1;
+    const pw = known ? (y.public / max) * barW : 0;
+    const vw = known ? (y.private / max) * barW : (y.total / max) * barW;
+    const nums = known
+      ? `<tspan font-weight="700">${n(y.total)}</tspan>${sep}<tspan fill="${C.teal}">${n(y.public)} public</tspan>${sep}<tspan fill="${C.amber}">${n(y.private)} private</tspan>`
+      : `<tspan font-weight="700">${n(y.total)}</tspan>`;
+    return `${text(24, ry + 12, y.year, { size: 13, weight: 600, fill: last ? C.text : C.muted, mono: true })}
+  <rect x="${barX}" y="${ry}" width="${barW}" height="14" rx="4" fill="${C.track}"/>
+  <g clip-path="url(#r${i})">
+    <clipPath id="r${i}"><rect x="${barX}" y="${ry}" width="${barW}" height="14" rx="4"/></clipPath>
+    ${pw > 0 ? `<rect x="${barX}" y="${ry}" width="${pw.toFixed(1)}" height="14" fill="${C.teal}"/>` : ""}
+    ${vw > 0 ? `<rect x="${(barX + pw).toFixed(1)}" y="${ry}" width="${vw.toFixed(1)}" height="14" fill="${known ? C.amber : C.muted}"/>` : ""}
+  </g>
+  ${text(barX + barW + 20, ry + 12, nums, { size: 12.5 })}`;
   }).join("\n  ");
 
-  const empty = `<text x="25" y="${top + 13}" ${font} font-size="13" fill="${c.dim}">Waiting for the first run of the stats workflow…</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${rows.length ? H : top + 50}" viewBox="0 0 840 ${rows.length ? H : top + 50}" role="img" aria-label="Contributions of ${USER} per year, public and private">
-  <rect x="0.5" y="0.5" width="839" height="${(rows.length ? H : top + 50) - 1}" rx="4.5" fill="${c.bg}" stroke="${c.border}"/>
-  <text x="25" y="40" ${font} font-size="18" font-weight="600" fill="${c.title}">Contributions by year</text>
-  <circle cx="548" cy="35" r="5" fill="${c.pub}"/><text x="560" y="40" ${font} font-size="13" fill="${c.text}">public</text>
-  <circle cx="630" cy="35" r="5" fill="${c.priv}"/><text x="642" y="40" ${font} font-size="13" fill="${c.text}">private (work &amp; personal)</text>
-  ${rows.length ? body : empty}
-  ${rows.length ? `<text x="25" y="${H - 16}" ${font} font-size="12" fill="${c.dim}">All time: ${n(sum.public + sum.private)} contributions, ${n(sum.public)} public and ${n(sum.private)} private. Private ones are counted, never named.</text>` : ""}
-</svg>
-`;
+  const footer = !rows.length
+    ? text(24, 90, "waiting for the first nightly run…", { size: 12.5, fill: C.faint })
+    : text(24, H - 20, known
+        ? `all-time: <tspan fill="${C.text}" font-weight="700">${n(sum.total)}</tspan> contributions${sep}${n(sum.public)} public${sep}${n(sum.private)} private${sep}private work is counted, never named`
+        : `all-time: <tspan fill="${C.text}" font-weight="700">${n(sum.total)}</tspan> contributions${sep}public / private split shows up after the next nightly run`,
+        { size: 11.5, fill: C.faint });
+
+  const legend = `<circle cx="${W - 188}" cy="29" r="4" fill="${C.teal}"/>${text(W - 178, 33, "public", { size: 11.5, mono: true, fill: C.muted })}
+  <circle cx="${W - 118}" cy="29" r="4" fill="${C.amber}"/>${text(W - 108, 33, "private", { size: 11.5, mono: true, fill: C.muted })}`;
+
+  return card({ width: W, height: H, name: "contributions", label: `Contributions of ${USER} per year, public and private`, body: `${legend}\n  ${body}\n  ${footer}` });
 }
 
 module.exports = { svg };
