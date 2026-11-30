@@ -1,4 +1,5 @@
-// Generate assets/contributions.svg: contributions per year, split into public and private.
+// Generate assets/contributions.svg: all-time contributions, split into public and private.
+// (Fetched year by year because the API caps each query at one year; only the sum is shown.)
 // Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/contributions.svg)
 //
 // How the split works:
@@ -57,47 +58,46 @@ async function fetchYears() {
   return years;
 }
 
+// All-time totals only (no per-year view, so quiet years don't show up as empty rows).
+// `private: null` on any year means the split is not known yet (preview / first run).
 function svg(years) {
-  const W = 840;
-  // drop empty leading years; `private: null` means the split is not known yet (preview / first run)
-  const rows = years.filter((y, i) => y.total > 0 || years.slice(0, i).some((p) => p.total > 0));
-  const known = rows.every((y) => y.private !== null && y.private !== undefined);
-  const max = Math.max(1, ...rows.map((y) => y.total));
-  const sum = rows.reduce((s, y) => ({ total: s.total + y.total, public: s.public + (y.public || 0), private: s.private + (y.private || 0) }), { total: 0, public: 0, private: 0 });
+  const W = 840, H = 168;
+  const active = years.filter((y) => y.total > 0);
+  const known = active.length > 0 && active.every((y) => y.private !== null && y.private !== undefined);
+  const sum = active.reduce((s, y) => ({ total: s.total + y.total, public: s.public + (y.public || 0), private: s.private + (y.private || 0) }), { total: 0, public: 0, private: 0 });
+  const since = active[0]?.year;
+  const pct = (v) => (sum.total ? Math.round((v / sum.total) * 100) : 0);
 
-  const top = 80, rowH = 30, barX = 84, barW = 460;
-  const H = rows.length ? top + rows.length * rowH + 42 : 130;
-  const sep = `<tspan fill="${C.faint}">&#160; · &#160;</tspan>`;
+  const barX = 270, barW = W - 24 - barX, barY = 74;
+  const pw = known && sum.total ? (sum.public / sum.total) * barW : 0;
+  const vw = known ? barW - pw : barW;
 
-  const body = rows.map((y, i) => {
-    const ry = top + i * rowH;
-    const last = i === rows.length - 1;
-    const pw = known ? (y.public / max) * barW : 0;
-    const vw = known ? (y.private / max) * barW : (y.total / max) * barW;
-    const nums = known
-      ? `<tspan font-weight="700">${n(y.total)}</tspan>${sep}<tspan fill="${C.teal}">${n(y.public)} public</tspan>${sep}<tspan fill="${C.amber}">${n(y.private)} private</tspan>`
-      : `<tspan font-weight="700">${n(y.total)}</tspan>`;
-    return `${text(24, ry + 12, y.year, { size: 13, weight: 600, fill: last ? C.text : C.muted, mono: true })}
-  <rect x="${barX}" y="${ry}" width="${barW}" height="14" rx="4" fill="${C.track}"/>
-  <g clip-path="url(#r${i})">
-    <clipPath id="r${i}"><rect x="${barX}" y="${ry}" width="${barW}" height="14" rx="4"/></clipPath>
-    ${pw > 0 ? `<rect x="${barX}" y="${ry}" width="${pw.toFixed(1)}" height="14" fill="${C.teal}"/>` : ""}
-    ${vw > 0 ? `<rect x="${(barX + pw).toFixed(1)}" y="${ry}" width="${vw.toFixed(1)}" height="14" fill="${known ? C.amber : C.muted}"/>` : ""}
-  </g>
-  ${text(barX + barW + 20, ry + 12, nums, { size: 12.5 })}`;
-  }).join("\n  ");
+  const left = `
+  ${text(24, 106, n(sum.total), { size: 40, weight: 700, fill: C.text })}
+  ${text(24, 132, since ? `CONTRIBUTIONS SINCE ${since}` : "CONTRIBUTIONS", { size: 11, weight: 600, fill: C.muted, extra: `letter-spacing="1.2"` })}
+  <line x1="${barX - 24}" y1="68" x2="${barX - 24}" y2="140" stroke="${C.border}"/>`;
 
-  const footer = !rows.length
-    ? text(24, 90, "waiting for the first nightly run…", { size: 12.5, fill: C.faint })
-    : text(24, H - 20, known
-        ? `all-time: <tspan fill="${C.text}" font-weight="700">${n(sum.total)}</tspan> contributions${sep}${n(sum.public)} public${sep}${n(sum.private)} private${sep}private work is counted, never named`
-        : `all-time: <tspan fill="${C.text}" font-weight="700">${n(sum.total)}</tspan> contributions${sep}public / private split shows up after the next nightly run`,
-        { size: 11.5, fill: C.faint });
+  const bar = `
+  <clipPath id="split"><rect x="${barX}" y="${barY}" width="${barW}" height="14" rx="5"/></clipPath>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="14" rx="5" fill="${C.track}"/>
+  <g clip-path="url(#split)">
+    ${pw > 0 ? `<rect x="${barX}" y="${barY}" width="${pw.toFixed(1)}" height="14" fill="${C.teal}"/>` : ""}
+    <rect x="${(barX + pw).toFixed(1)}" y="${barY}" width="${vw.toFixed(1)}" height="14" fill="${known ? C.amber : C.faint}"/>
+  </g>`;
 
-  const legend = `<circle cx="${W - 188}" cy="29" r="4" fill="${C.teal}"/>${text(W - 178, 33, "public", { size: 11.5, mono: true, fill: C.muted })}
-  <circle cx="${W - 118}" cy="29" r="4" fill="${C.amber}"/>${text(W - 108, 33, "private", { size: 11.5, mono: true, fill: C.muted })}`;
+  const labels = known
+    ? `
+  ${text(barX, 114, `<tspan font-weight="700">${n(sum.public)}</tspan> public <tspan fill="${C.faint}">· ${pct(sum.public)}%</tspan>`, { size: 14, fill: C.teal })}
+  ${text(barX, 134, "open-source &amp; learning", { size: 11.5, fill: C.faint })}
+  ${text(W - 24, 114, `<tspan font-weight="700">${n(sum.private)}</tspan> private <tspan fill="${C.faint}">· ${pct(sum.private)}%</tspan>`, { size: 14, fill: C.amber, anchor: "end" })}
+  ${text(W - 24, 134, "work &amp; personal. counted, never named", { size: 11.5, fill: C.faint, anchor: "end" })}`
+    : `
+  ${text(barX, 114, "public / private split shows up after the next nightly run", { size: 12.5, fill: C.muted })}`;
 
-  return card({ width: W, height: H, name: "contributions", label: `Contributions of ${USER} per year, public and private`, body: `${legend}\n  ${body}\n  ${footer}` });
+  const legend = `<circle cx="${W - 166}" cy="29" r="4" fill="${C.teal}"/>${text(W - 156, 33, "public", { size: 11.5, mono: true, fill: C.muted })}
+  <circle cx="${W - 96}" cy="29" r="4" fill="${C.amber}"/>${text(W - 86, 33, "private", { size: 11.5, mono: true, fill: C.muted })}`;
+
+  return card({ width: W, height: H, name: "contributions", label: `${n(sum.total)} contributions by ${USER}, public and private`, body: `${legend}${left}${bar}${labels}` });
 }
 
 module.exports = { svg };

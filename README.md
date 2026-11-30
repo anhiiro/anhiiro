@@ -39,16 +39,6 @@ Open an issue on any repo. Bugs, questions, or just *"why on earth did you do it
 
 By day: Python and Django, moving e-commerce data between platforms without losing a single product on the way. By night: poking at Claude Code and MCP to see how they actually work.
 
-### 🧪 Recent projects
-
-| Project | What it is |
-| --- | --- |
-| [engineering-team-kit](https://github.com/anhiiro/engineering-team-kit) | A small AI engineering team for Claude Code: implements, gets an independent review, tests until it really passes, then ships only as far as you allow. |
-| [aseprite-mcp](https://github.com/anhiiro/aseprite-mcp) | An MCP server that drives a real, local Aseprite, so an AI assistant can draw, animate and export pixel art. Built mostly to see if it could. |
-| [shopify-data-migration-demo](https://github.com/anhiiro/shopify-data-migration-demo) | A small Django ETL tool that pushes product data into Shopify via the Admin GraphQL API. A stripped-down taste of my day job. |
-
-<sub>Older stuff (a Bomberman clone in Java, Django shop apps, some Airflow ETL experiments) is still around if you want to see where it all started.</sub>
-
 <br/>
 
 ### 📈 Numbers, for what they're worth
@@ -59,7 +49,7 @@ By day: Python and Django, moving e-commerce data between platforms without losi
 </p>
 
 <p align="center">
-  <img src="./assets/contributions.svg" alt="Contributions by year, split into public and private" width="98%" />
+  <img src="./assets/contributions.svg" alt="All-time contributions, split into public and private" width="98%" />
 </p>
 
 <p align="center">
