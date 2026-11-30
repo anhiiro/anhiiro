@@ -8,9 +8,9 @@ const OUT_DIR = process.env.OUT_DIR || "assets";
 
 // [command, output, how wide the clip grows while "typing" the command]
 const SESSION = [
-  ["whoami", `Hoang Anh <tspan class="f">·</tspan> developer <tspan class="f">·</tspan> Hanoi, Vietnam`, 140],
+  ["whoami", `Hoang Anh <tspan class="f">(aka</tspan> Ralph<tspan class="f">)</tspan> <tspan class="f">·</tspan> developer`, 140],
   ["cat now.txt", `learning new things by building small, open-source ones`, 185],
-  ["cat rules.txt", `<tspan class="m">AI can write some of it.</tspan> I still read every diff.`, 205],
+  ["cat rules.txt", `<tspan class="m">AI can write some of it.</tspan> I still understand all of it.`, 205],
 ];
 
 function svg(t) {
@@ -35,7 +35,7 @@ function svg(t) {
   });
 
   const lastY = top + 30 + SESSION.length * step;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="anhiiro: Hoang Anh, developer in Hanoi, learning new things by building small open-source ones. AI can write some of it; I still read every diff.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="anhiiro: Hoang Anh, aka Ralph, developer. Learning new things by building small open-source ones. AI can write some of it; I still understand all of it.">
   <style>
     .t { font-family: ${MONO}; font-size: 15px; fill: ${t.text}; }
     .s { font-family: ${SANS}; }

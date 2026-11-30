@@ -1,40 +1,36 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-  <img src="./assets/header-dark.svg" alt="anhiiro: Hoang Anh, developer in Hanoi, learning new things by building small open-source ones. AI can write some of it; I still read every diff." width="100%" />
+  <img src="./assets/header-dark.svg" alt="anhiiro: Hoang Anh, aka Ralph, developer. Learning new things by building small open-source ones. AI can write some of it; I still understand all of it." width="100%" />
 </picture>
 
 ### Hey, I'm Hoang Anh 👋
 
-A developer in Hanoi who likes writing code, and likes poking at new tech even more.<br/>
-<sub>(Translation: too many side projects.)</sub>
+At work I go by **Ralph**, so either name works. I write code for a living, and most evenings I write a bit more of it for fun. Yes, on purpose.
 
-**📓 This GitHub** is my learning diary since 2020. Uni assignments, tutorials I followed and then broke, tools I built just to see how something works. A lot of it is private: some is work, some is stuff my past self should not be judged on. The milestones stay public, so I don't forget where I started.
+### 📓 This GitHub
 
-**🤖 Then 2026 happened.** Somewhere in the first half of the year, AI stopped being a fancy autocomplete and started changing what a developer's day actually looks like. Mine included. Less boilerplate, a lot more reviewing, more thinking before asking. I'm still finding my footing, but strangely I get more done than ever.
+My learning diary since 2020. Uni assignments, tutorials I followed until they broke, tools I built just to see how something works. A lot of it is private: some is work, some is code my past self should not be judged on. The milestones stay public, so I don't forget where I started.
 
-**🌱 So now** I spend the time I got back learning new things, mostly by building small open-source projects.
+### 🤖 Then 2026 happened
 
-> **Does AI write some of the code?** Yes.<br/>
-> **Does it get the final say?** No. I read every diff, and if I can't explain it, it doesn't ship.
+Early in the year, AI got scarily good at my job. Great news for productivity. Slightly less great news for the job market, and for my blood pressure every time I opened the tech news.
 
-> [!TIP]
-> **Found something broken?** Open an issue on any repo. Bugs, questions, or just *"why on earth did you do it this way?"* are all welcome. I'll reply kindly, I promise. If the bug is really embarrassing, I'll still reply kindly, then quietly fix it at 2 a.m.
+So I did the reasonable thing: panicked for about a week, then made friends with it. These days I write less, review more, and spend more time keeping a small team on track. Work got tidier, evenings got freer, and the free ones tend to end up here.
 
-<br/>
+Still employed, still learning. I'm counting that as a win. 🙂
 
-### 🛠️ Usually working with
+### 🌱 So now
+
+I'm using those evenings to learn again, mostly by building small open-source things. Yes, AI writes some of the code. But nothing gets merged until I understand what it does and why it's there. If it's running in one of my repos, I can explain it, and *"the AI wrote that part"* is not an excuse I plan to use.
+
+### 🛠️ Toolbox
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,django,flask,java,js,mysql,postgres,redis,docker,linux,git,githubactions&theme=dark&perline=12" />
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,django,flask,java,js,mysql,postgres,redis,docker,linux,git,githubactions&theme=light&perline=12" />
   <img src="https://skillicons.dev/icons?i=py,django,flask,java,js,mysql,postgres,redis,docker,linux,git,githubactions&theme=dark&perline=12" alt="Python, Django, Flask, Java, JavaScript, MySQL, PostgreSQL, Redis, Docker, Linux, Git, GitHub Actions" />
 </picture>
-
-**By day:** Python and Django, moving e-commerce data between platforms without losing a single product on the way.<br/>
-**By night:** poking at Claude Code and MCP to see how they actually work.
-
-<br/>
 
 ### 📈 Numbers, for what they're worth
 
@@ -67,6 +63,10 @@ A developer in Hanoi who likes writing code, and likes poking at new tech even m
   </picture>
 </p>
 
+### 💬 Found something broken?
+
+Open an issue, on any repo. Bug reports, questions, or a simple *"why would you do it like this?"* are all welcome. I'll reply nicely. If it's a really embarrassing bug, I'll still reply nicely, then fix it at 2 a.m. and hope nobody noticed.
+
 <p align="center">
-  <sub>Hanoi, Vietnam · VNU-UET alumni · cards built by my own GitHub Actions every night · private work is counted, never named</sub>
+  <sub>Ralph · VNU-UET alumni · cards built by my own GitHub Actions every night · private work is counted, never named</sub>
 </p>
