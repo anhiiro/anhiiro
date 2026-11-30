@@ -1,10 +1,10 @@
 // Generate streak.svg via GitHub GraphQL API (Node >= 18, no deps).
-// Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default streak.svg)
+// Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/streak.svg)
 const fs = require("fs");
 
 const USER = process.env.GH_USERNAME || "anhiiro";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN;
-const OUTPUT = process.env.OUTPUT || "streak.svg";
+const OUTPUT = process.env.OUTPUT || "assets/streak.svg";
 if (!TOKEN) { console.error("Missing GITHUB_TOKEN / GH_PAT"); process.exit(1); }
 
 async function gql(query, variables) {

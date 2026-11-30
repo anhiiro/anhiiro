@@ -54,12 +54,12 @@ By day: Python and Django, moving e-commerce data between platforms without losi
 ### 📈 Numbers, for what they're worth
 
 <p align="center">
-  <img src="./streak.svg" alt="GitHub streak stats (public and private)" width="49%" />
-  <img src="./languages.svg" alt="Most used languages" width="49%" />
+  <img src="./assets/streak.svg" alt="GitHub streak stats (public and private)" width="49%" />
+  <img src="./assets/languages.svg" alt="Most used languages" width="49%" />
 </p>
 
 <p align="center">
-  <img src="./contributions.svg" alt="Contributions by year, split into public and private" width="98%" />
+  <img src="./assets/contributions.svg" alt="Contributions by year, split into public and private" width="98%" />
 </p>
 
 <p align="center">

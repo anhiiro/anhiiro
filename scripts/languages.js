@@ -1,11 +1,11 @@
 // Generate languages.svg (top languages by bytes across owned, non-fork repos).
-// Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default languages.svg)
+// Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/languages.svg)
 // With a PAT (repo scope) private repos are counted too; with GITHUB_TOKEN only public ones.
 const fs = require("fs");
 
 const USER = process.env.GH_USERNAME || "anhiiro";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN;
-const OUTPUT = process.env.OUTPUT || "languages.svg";
+const OUTPUT = process.env.OUTPUT || "assets/languages.svg";
 const TOP = 6;
 const SKIP_REPOS = new Set([USER.toLowerCase()]); // the profile repo itself
 const SKIP_LANGS = new Set(["HTML", "CSS", "Shell", "Dockerfile", "Makefile", "Batchfile", "PowerShell"]);

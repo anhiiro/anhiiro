@@ -1,5 +1,5 @@
 // Generate contributions.svg: contributions per year, split into public and private.
-// Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default contributions.svg)
+// Node >= 18, no deps. Env: GH_PAT|GITHUB_TOKEN, GH_USERNAME (default anhiiro), OUTPUT (default assets/contributions.svg)
 //
 // How the split works:
 // - total   = contribution calendar total (includes private work when the profile setting
@@ -12,7 +12,7 @@ const fs = require("fs");
 
 const USER = process.env.GH_USERNAME || "anhiiro";
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN;
-const OUTPUT = process.env.OUTPUT || "contributions.svg";
+const OUTPUT = process.env.OUTPUT || "assets/contributions.svg";
 
 async function gql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
